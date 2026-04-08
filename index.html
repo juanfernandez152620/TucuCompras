@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TucuCompras - San Miguel de Tucumán</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --tucu-blue: #0066cc;
+    --tucu-sky: #00aaff;
+    --gradient-brand: linear-gradient(135deg, #0066cc, #00aaff);
+    --gradient-subtle: linear-gradient(180deg, #e8f4ff 0%, #f0f8ff 100%);
+    --bg: #f5f7fa;
+    --bg-card: #ffffff;
+    --border: #e2e8f0;
+    --border-light: #f0f4f8;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #94a3b8;
+    --accent-red: #ef4444;
+    --accent-green: #10b981;
+    --shadow-sm: 0 1px 3px rgba(0,102,204,0.06), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 16px rgba(0,102,204,0.10), 0 2px 4px rgba(0,0,0,0.06);
+    --shadow-lg: 0 10px 40px rgba(0,102,204,0.15), 0 4px 8px rgba(0,0,0,0.08);
+    --radius: 14px;
+    --radius-sm: 8px;
+    --radius-xs: 5px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    min-height: 100vh;
+  }
+
+  /* ===== NAVBAR STICKY ===== */
+  .navbar-sticky {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 12px rgba(0,102,204,0.08);
+  }
+
+  .navbar-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* Asegura espacio entre logo e íconos */
+    gap: 16px;
+    padding: 12px 20px;
+    flex-wrap: wrap; /* PERMITE QUE LA BARRA BAJE EN MÓVIL */
+  }
+
+  .logo {
+    font-family: 'Outfit', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    white-space: nowrap;
+    text-decoration: none;
+    letter-spacing: -0.5px;
+  }
+  .logo span.tucu { color: var(--tucu-sky); }
+  .logo span.compras { color: var(--text-primary); }
+
+  .search-bar {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    background: var(--bg);
+    border: 2px solid var(--border);
+    border-radius: 50px;
+    padding: 0 16px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    max-width: 600px;
+    order: 3; /* FUERZA A QUE EN MÓVIL VAYA AL FINAL (ABAJO) */
+    min-width: 62%; /* OCUPA TODO EL ANCHO EN MÓVIL */
+  }
+  .search-bar:focus-within {
+    border-color: var(--tucu-sky);
+    box-shadow: 0 0 0 3px rgba(0,170,255,0.12);
+  }
+  .search-bar input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 10px 0;
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    outline: none;
+    color: var(--text-primary);
+  }
+  .search-bar input::placeholder { color: var(--text-muted); }
+  .search-btn {
+    display: none;
+    background: var(--gradient-brand);
+    border: none;
+    border-radius: 50px;
+    padding: 7px 16px;
+    color: #fff;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: opacity 0.2s;
+  }
+  .search-btn:hover { opacity: 0.88; }
+
+  .nav-icons {
+    display: flex;
+    gap: 8px;
+    order: 2;
+  }
+  .nav-icon-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
+    transition: background 0.2s;
+    position: relative;
+  }
+  .nav-icon-btn:hover { background: var(--border-light); }
+  .nav-icon-btn svg { width: 20px; height: 20px; }
+  .cart-badge {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    background: var(--tucu-blue);
+    color: #fff;
+    border-radius: 50%;
+    width: 16px;
+    height: 16px;
+    font-size: 9px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ===== SECCIONES NAV (no sticky) ===== */
+  .navbar-sections {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+  }
+  .sections-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    gap: 0;
+    padding: 0 20px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .sections-inner::-webkit-scrollbar { display: none; }
+  .section-tab {
+    padding: 11px 18px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: color 0.2s, border-color 0.2s;
+    text-decoration: none;
+  }
+  .section-tab:hover { color: var(--tucu-blue); }
+  .section-tab.active {
+    color: var(--tucu-blue);
+    border-bottom-color: var(--tucu-blue);
+    font-weight: 600;
+  }
+
+  /* ===== LAYOUT PRINCIPAL ===== */
+  .main-layout {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    gap: 0;
+    padding: 0;
+  }
+
+  /* ===== ASIDE FILTROS ===== */
+  .aside-filters {
+    width: 240px;
+    min-width: 240px;
+    background: #fff;
+    border-right: 1px solid var(--border);
+    padding: 20px 0;
+    min-height: calc(100vh - 110px);
+  }
+
+  .filter-section {
+    border-bottom: 1px solid var(--border-light);
+    padding: 0 0 4px 0;
+    margin-bottom: 0;
+  }
+  .filter-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .filter-section-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+  }
+  .filter-chevron {
+    width: 14px;
+    height: 14px;
+    color: var(--text-muted);
+    transition: transform 0.2s;
+  }
+  .filter-chevron.open { transform: rotate(180deg); }
+  .filter-body { padding: 0 20px 10px; display: block; }
+  .filter-body.collapsed { display: none; }
+
+  .filter-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 0;
+    cursor: pointer;
+  }
+  .filter-item-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .filter-item-left input[type="checkbox"] {
+    accent-color: var(--tucu-blue);
+    width: 14px;
+    height: 14px;
+    cursor: pointer;
+  }
+  .filter-item label {
+    font-size: 13px;
+    color: var(--text-secondary);
+    cursor: pointer;
+  }
+  .filter-count {
+    font-size: 11px;
+    color: var(--text-muted);
+    background: var(--bg);
+    border-radius: 10px;
+    padding: 1px 7px;
+  }
+
+  .subcategory-list { padding-left: 22px; }
+  .subcategory-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 0;
+    cursor: pointer;
+  }
+  .subcategory-item label {
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    cursor: pointer;
+  }
+
+  /* ===== CONTENIDO PRODUCTOS ===== */
+  .products-content {
+    flex: 1;
+    padding: 20px;
+    min-width: 0;
+  }
+
+  .products-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    gap: 12px;
+  }
+  .products-count {
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+  .products-count strong { color: var(--text-primary); font-weight: 700; }
+
+  .view-toggle {
+    display: flex;
+    gap: 4px;
+    background: var(--bg);
+    border-radius: var(--radius-sm);
+    padding: 3px;
+    border: 1px solid var(--border);
+  }
+  .view-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px 8px;
+    border-radius: 6px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    transition: background 0.15s, color 0.15s;
+  }
+  .view-btn.active {
+    background: #fff;
+    color: var(--tucu-blue);
+    box-shadow: var(--shadow-sm);
+  }
+  .view-btn svg { width: 17px; height: 17px; }
+
+  /* ===== FILTER CHIPS ===== */
+  .filter-chips {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .chip {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--gradient-brand);
+    color: #fff;
+    border-radius: 50px;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .chip-x { font-size: 15px; line-height: 1; opacity: 0.8; }
+
+  /* ===== PRODUCT LIST (horizontal) ===== */
+  .product-list { display: flex; flex-direction: column; gap: 12px; }
+
+  .product-card-h {
+    display: flex;
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    cursor: pointer;
+    transition: box-shadow 0.2s, transform 0.15s;
+    box-shadow: var(--shadow-sm);
+    position: relative;
+  }
+  .product-card-h:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-1px);
+  }
+
+  .card-img-wrap {
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  .product-card-h .card-img-wrap { 
+    width: 130px; 
+    height: 130px; /* Forzamos altura igual al ancho */
+    flex-shrink: 0; 
+  }
+
+  .product-card-h .card-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Recorta la imagen para que llene el cuadrado sin deformarse */
+    display: block;
+  }
+
+  .badge-off {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: var(--accent-red);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    z-index: 2;
+    box-shadow: 0 2px 6px rgba(239,68,68,0.35);
+  }
+
+  .card-body {
+    flex: 1;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-width: 0;
+  }
+  .card-brand {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--tucu-sky);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 3px;
+  }
+  .card-name {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.35;
+    margin-bottom: 6px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .card-desc {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    line-height: 1.4;
+    margin-bottom: 8px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .price-wrap { display: flex; flex-direction: column; }
+  .price-original {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-decoration: line-through;
+    line-height: 1.2;
+  }
+  .price-main {
+    font-size: 17px;
+    font-weight: 800;
+    font-family: 'Outfit', sans-serif;
+    color: var(--text-primary);
+    line-height: 1.1;
+  }
+  .price-main.sale { color: var(--accent-red); }
+
+  .btn-consult {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: #25D366;
+    color: #fff;
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: opacity 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-consult:hover { opacity: 0.88; }
+  .btn-consult svg { width: 14px; height: 14px; }
+
+  /* ===== PRODUCT GRID ===== */
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 12px;
+  }
+
+  .product-card-g {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    cursor: pointer;
+    transition: box-shadow 0.2s, transform 0.15s;
+    box-shadow: var(--shadow-sm);
+    position: relative;
+  }
+  .product-card-g:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+  .product-card-g .card-img-wrap {
+    width: 100%;
+    aspect-ratio: 1/1;
+  }
+  .product-card-g .card-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .product-card-g .card-body {
+    padding: 10px 10px;
+  }
+  .product-card-g .card-name {
+    font-size: 12.5px;
+    -webkit-line-clamp: 2;
+    margin-bottom: 6px;
+  }
+  .product-card-g .card-footer {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .product-card-g .price-main { font-size: 15px; }
+  .product-card-g .btn-consult { font-size: 11px; padding: 6px 9px; }
+
+  /* ===== MODAL ===== */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15,23,42,0.5);
+    backdrop-filter: blur(4px);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal-box {
+    background: #fff;
+    border-radius: 20px;
+    max-width: 380px;
+    width: 100%;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    animation: modalIn 0.25s ease;
+  }
+  @keyframes modalIn {
+    from { opacity: 0; transform: scale(0.93) translateY(10px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  .modal-img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+  }
+  .modal-content { padding: 20px; }
+  .modal-brand {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--tucu-sky);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+  }
+  .modal-name {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+  .modal-desc {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    margin-bottom: 14px;
+  }
+  .modal-price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .modal-price-orig {
+    font-size: 13px;
+    color: var(--text-muted);
+    text-decoration: line-through;
+  }
+  .modal-price-main {
+    font-size: 24px;
+    font-weight: 800;
+    font-family: 'Outfit', sans-serif;
+    color: var(--text-primary);
+  }
+  .modal-price-main.sale { color: var(--accent-red); }
+  .modal-badge { font-size: 12px; font-weight: 700; color: var(--accent-red); }
+  .modal-actions { display: flex; gap: 10px; }
+  .btn-wa {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: #25D366;
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 13px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: opacity 0.2s;
+  }
+  .btn-wa:hover { opacity: 0.88; }
+  .btn-wa svg { width: 20px; height: 20px; }
+  .btn-close-modal {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--text-secondary);
+    font-family: 'DM Sans', sans-serif;
+    transition: background 0.2s;
+  }
+  .btn-close-modal:hover { background: var(--border); }
+
+  /* ===== DESKTOP GRAY SIDES ===== */
+  @media (min-width: 1024px) {
+    body {
+      background: #d4dde8;
+    }
+    .navbar-sticky, .navbar-sections {
+      background: #fff;
+    }
+    .main-layout {
+      background: #fff;
+      box-shadow: 0 0 60px rgba(0,102,204,0.10);
+    }
+  }
+
+  @media (min-width: 768px) {
+    .navbar-inner {
+      flex-wrap: nowrap; /* Evita que se rompa en desktop */
+    }
+    .search-bar {
+      order: 2; /* Vuelve al centro */
+      max-width: none;
+    }
+    .nav-icons {
+    order: 3; /* En desktop va después de la búsqueda */
+    }
+  }
+
+  /* ===== MOBILE ===== */
+  @media (max-width: 767px) {
+    .aside-filters { display: none; }
+    .products-content { padding: 12px; }
+    .navbar-inner { flex-wrap: nowrap; gap: 10px; }
+    .logo { font-size: 18px; }
+    .product-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .product-card-h .card-img-wrap { width: 120px; height: 155px; }
+  }
+
+  /* ===== SCROLLBAR ===== */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR STICKY -->
+<div class="navbar-sticky">
+  <div class="navbar-inner">
+    <a class="logo" href="#">
+      <span class="tucu">Tucu</span><span class="compras">Compras</span>
+    </a>
+    <div class="search-bar">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:8px;flex-shrink:0"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" placeholder="Buscar en TucuCompras..." />
+      <button class="search-btn">Buscar</button>
+    </div>
+  </div>
+</div>
+
+<!-- SECCIONES (no sticky) -->
+<div class="navbar-sections">
+  <div class="sections-inner">
+    <a class="section-tab active" href="#">Ropa</a>
+    <a class="section-tab" href="#">Calzado</a>
+    <a class="section-tab" href="#">Accesorios</a>
+    <a class="section-tab" href="#">Deportes</a>
+    <a class="section-tab" href="#">Electrónica</a>
+    <a class="section-tab" href="#">Hogar</a>
+    <a class="section-tab" href="#">Belleza</a>
+    <a class="section-tab" href="#">Niños</a>
+    <a class="section-tab" href="#">Ofertas</a>
+  </div>
+</div>
+
+<!-- LAYOUT PRINCIPAL -->
+<div class="main-layout">
+
+  <!-- ASIDE -->
+  <aside class="aside-filters">
+
+    <div class="filter-section">
+      <div class="filter-section-header" onclick="toggleFilter(this)">
+        <span class="filter-section-title">Categoría</span>
+        <svg class="filter-chevron open" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+      </div>
+      <div class="filter-body">
+        <div class="filter-item">
+          <div class="filter-item-left">
+            <input type="checkbox" id="cat1" checked>
+            <label for="cat1">Ropa &amp; Accesorios</label>
+          </div>
+        </div>
+        <div class="subcategory-list">
+          <div class="subcategory-item">
+            <div class="filter-item-left">
+              <input type="checkbox" id="sub1" checked>
+              <label for="sub1">Remeras Hombre</label>
+            </div>
+            <span class="filter-count">78.320</span>
+          </div>
+          <div class="subcategory-item">
+            <div class="filter-item-left">
+              <input type="checkbox" id="sub2">
+              <label for="sub2">Remeras Mujer</label>
+            </div>
+            <span class="filter-count">16.238</span>
+          </div>
+          <div class="subcategory-item">
+            <div class="filter-item-left">
+              <input type="checkbox" id="sub3">
+              <label for="sub3">Polo Shirt</label>
+            </div>
+            <span class="filter-count">15.191</span>
+          </div>
+          <div class="subcategory-item">
+            <div class="filter-item-left">
+              <input type="checkbox" id="sub4">
+              <label for="sub4">Remeras Niños</label>
+            </div>
+            <span class="filter-count">1.984</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="filter-section">
+      <div class="filter-section-header" onclick="toggleFilter(this)">
+        <span class="filter-section-title">Material</span>
+        <svg class="filter-chevron open" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+      </div>
+      <div class="filter-body">
+        <div class="filter-item">
+          <div class="filter-item-left"><input type="checkbox" id="mat1" checked><label for="mat1">Algodón</label></div>
+          <span class="filter-count">42.280</span>
+        </div>
+        <div class="filter-item">
+          <div class="filter-item-left"><input type="checkbox" id="mat2"><label for="mat2">Algodón Orgánico 100%</label></div>
+          <span class="filter-count">5.532</span>
+        </div>
+        <div class="filter-item">
+          <div class="filter-item-left"><input type="checkbox" id="mat3"><label for="mat3">Poliéster</label></div>
+          <span class="filter-count">6.235</span>
+        </div>
+        <div class="filter-item">
+          <div class="filter-item-left"><input type="checkbox" id="mat4"><label for="mat4">Algodón / Spandex</label></div>
+          <span class="filter-count">2.294</span>
+        </div>
+        <div class="filter-item">
+          <div class="filter-item-left"><input type="checkbox" id="mat5"><label for="mat5">Algodón / Lycra</label></div>
+          <span class="filter-count">161</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="filter-section">
+      <div class="filter-section-header" onclick="toggleFilter(this)">
+        <span class="filter-section-title">Cuello</span>
+        <svg class="filter-chevron open" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+      </div>
+      <div class="filter-body">
+        <div class="filter-item">
+          <div class="filter-item-left"><input type="checkbox" id="col1"><label for="col1">Polo</label></div>
+          <span class="filter-count">7.904</span>
+        </div>
+        <div class="filter-item">
+          <div class="filter-item-left"><input type="checkbox" id="col2" checked><label for="col2">Redondo</label></div>
+          <span class="filter-count">56.961</span>
+        </div>
+        <div class="filter-item">
+          <div class="filter-item-left"><input type="checkbox" id="col3"><label for="col3">V-neck</label></div>
+          <span class="filter-count">1.154</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="filter-section">
+      <div class="filter-section-header" onclick="toggleFilter(this)">
+        <span class="filter-section-title">Características</span>
+        <svg class="filter-chevron open" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+      </div>
+      <div class="filter-body">
+        <div class="filter-item">
+          <div class="filter-item-left"><input type="checkbox" id="feat1"><label for="feat1">Publicitario</label></div>
+          <span class="filter-count">38.710</span>
+        </div>
+        <div class="filter-item">
+          <div class="filter-item-left"><input type="checkbox" id="feat2" checked><label for="feat2">Transpirable</label></div>
+          <span class="filter-count">60.582</span>
+        </div>
+        <div class="filter-item">
+          <div class="filter-item-left"><input type="checkbox" id="feat3"><label for="feat3">Absorción Humedad</label></div>
+          <span class="filter-count">34.056</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="filter-section">
+      <div class="filter-section-header" onclick="toggleFilter(this)">
+        <span class="filter-section-title">Manga</span>
+        <svg class="filter-chevron open" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+      </div>
+      <div class="filter-body">
+        <div class="filter-item">
+          <div class="filter-item-left"><input type="checkbox" id="sl1" checked><label for="sl1">Manga Corta</label></div>
+          <span class="filter-count">60.346</span>
+        </div>
+        <div class="filter-item">
+          <div class="filter-item-left"><input type="checkbox" id="sl2"><label for="sl2">Manga Larga</label></div>
+          <span class="filter-count">5.728</span>
+        </div>
+        <div class="filter-item">
+          <div class="filter-item-left"><input type="checkbox" id="sl3"><label for="sl3">Sin Mangas</label></div>
+          <span class="filter-count">2.140</span>
+        </div>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- PRODUCTOS -->
+  <div class="products-content">
+
+    <div class="filter-chips">
+      <div class="chip">Ropa &amp; Accesorios <span class="chip-x">×</span></div>
+      <div class="chip">Algodón <span class="chip-x">×</span></div>
+      <div class="chip">Cuello Redondo <span class="chip-x">×</span></div>
+    </div>
+
+    <div class="products-header">
+      <div class="products-count"><strong>111.749</strong> resultados para Remeras</div>
+      <div class="view-toggle">
+        <button class="view-btn active" id="btn-list" onclick="setView('list')" title="Vista lista">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        </button>
+        <button class="view-btn" id="btn-grid" onclick="setView('grid')" title="Vista grilla">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="products-container"></div>
+
+  </div>
+</div>
+
+<!-- MODAL WHATSAPP -->
+<div class="modal-overlay" id="modal" onclick="handleModalClick(event)">
+  <div class="modal-box" id="modal-box">
+    <img class="modal-img" id="modal-img" src="" alt="">
+    <div class="modal-content">
+      <div class="modal-brand" id="modal-brand"></div>
+      <div class="modal-name" id="modal-name"></div>
+      <div class="modal-desc" id="modal-desc"></div>
+      <div class="modal-price-row">
+        <span class="modal-price-orig" id="modal-orig"></span>
+        <span class="modal-price-main" id="modal-price"></span>
+        <span class="modal-badge" id="modal-badge"></span>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-wa" id="btn-wa" onclick="openWhatsApp()">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.124 1.526 5.866L0 24l6.302-1.505C8.05 23.45 9.997 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.876 0-3.63-.49-5.15-1.348l-.37-.214-3.742.895.934-3.632-.236-.381C2.49 15.728 2 13.93 2 12 2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+          Consultar
+        </button>
+        <button class="btn-close-modal" onclick="closeModal()">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== DATA =====
+const WA_NUMBER = '5499996000000';
+
+const products = [
+  {
+    id: 1,
+    brand: 'UrbanStyle Tucumán',
+    name: 'Remera Polo Manga Corta Slim Fit Transpirable',
+    desc: 'Material 100% algodón premium, ideal para el calor tucumano. Disponible en talle S al XXL.',
+    price: 7500,
+    sale: true,
+    img: 'https://images.unsplash.com/photo-1581655353564-df123a1eb820?auto=format&fit=crop&w=400&h=400',
+    category: 'Hombre'
+  },
+  {
+    id: 2,
+    brand: 'BlancoPuro',
+    name: 'Remera Blanca Cropped Cuello Redondo Heavyweight',
+    desc: 'Corte oversize, tela pesada 220g. Perfecta para streetwear. Lavado a máquina.',
+    price: 12900,
+    sale: false,
+    img: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=400&h=400',
+    category: 'Mujer'
+  },
+  {
+    id: 3,
+    brand: 'AzulMarino Co.',
+    name: 'Remera Oversized Drop Shoulder Estampada 100% Algodón',
+    desc: 'Diseño de temporada con estampado en serigrafía. Corte boxy moderno.',
+    price: 15200,
+    sale: true,
+    img: 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=400&h=400',
+    category: 'Hombre'
+  },
+  {
+    id: 4,
+    brand: 'Unisex Basics',
+    name: 'Remera Manga Larga Cuello Redondo Jersey Unisex',
+    desc: 'Tela 230g, corte relajado, costuras reforzadas. Colores neutros disponibles.',
+    price: 9800,
+    sale: false,
+    img: 'https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=400&h=400',
+    category: 'Unisex'
+  },
+  {
+    id: 5,
+    brand: 'MiniTucu',
+    name: 'Body Bebé Algodón Pima Soft con Estampado Botánico',
+    desc: 'Tejido ultra suave hipoalergénico, broches en entrepierna para cambio fácil. Talles de 0 a 18 meses.',
+    price: 6800,
+    sale: true,
+    img: 'https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=400&h=400',
+    category: 'Niños'
+  },
+  {
+    id: 6,
+    brand: 'SportTucu',
+    name: 'Remera Deportiva Quick Dry Cuello V Transpirable',
+    desc: 'Tecnología de absorción de humedad, ideal para entrenamiento intenso.',
+    price: 11300,
+    sale: false,
+    img: 'https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=400&h=400',
+    category: 'Deporte'
+  },
+  {
+    id: 7,
+    brand: 'Premium Select',
+    name: 'Remera Algodón Orgánico 100% Sustentable',
+    desc: 'Certificada GOTS, producción sustentable. Ideal para piel sensible.',
+    price: 18600,
+    sale: true,
+    img: 'https://images.unsplash.com/photo-1485043433441-db091a258e5a?auto=format&fit=crop&w=400&h=400',
+    category: 'Mujer'
+  },
+  {
+    id: 8,
+    brand: 'NordStreet',
+    name: 'Remera Custom Logo Heavyweight Streetwear Oversize',
+    desc: 'Confección local, tela 340GSM ultra gruesa. Logo bordado. Edición limitada.',
+    price: 22000,
+    sale: false,
+    img: 'https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=400&h=400',
+    category: 'Hombre'
+  }
+];
+
+const DISCOUNT = 0.15;
+
+// ===== VIEW STATE =====
+let currentView = 'list';
+let currentProduct = null;
+
+function setView(view) {
+  currentView = view;
+  document.getElementById('btn-list').classList.toggle('active', view === 'list');
+  document.getElementById('btn-grid').classList.toggle('active', view === 'grid');
+  renderProducts();
+}
+
+// ===== FORMAT PRICE =====
+function formatPrice(n) {
+  return '$ ' + n.toLocaleString('es-AR');
+}
+
+// ===== RENDER =====
+function renderProducts() {
+  const container = document.getElementById('products-container');
+  container.innerHTML = '';
+
+  if (currentView === 'list') {
+    const list = document.createElement('div');
+    list.className = 'product-list';
+    products.forEach(p => list.appendChild(makeCardH(p)));
+    container.appendChild(list);
+  } else {
+    const grid = document.createElement('div');
+    grid.className = 'product-grid';
+    products.forEach(p => grid.appendChild(makeCardG(p)));
+    container.appendChild(grid);
+  }
+}
+
+function priceHTML(p, big) {
+  const disc = Math.round(p.price * (1 - DISCOUNT));
+  if (p.sale) {
+    return `
+      <div class="price-wrap">
+        <span class="price-original">${formatPrice(p.price)}</span>
+        <span class="price-main sale">${formatPrice(disc)}</span>
+      </div>`;
+  }
+  return `<div class="price-wrap"><span class="price-main">${formatPrice(p.price)}</span></div>`;
+}
+
+function makeCardH(p) {
+  const card = document.createElement('div');
+  card.className = 'product-card-h';
+  card.innerHTML = `
+    <div class="card-img-wrap">
+      <img src="${p.img}" alt="${p.name}" loading="lazy">
+      ${p.sale ? '<span class="badge-off">15% OFF</span>' : ''}
+    </div>
+    <div class="card-body">
+      <div>
+        <div class="card-brand">${p.brand}</div>
+        <div class="card-name">${p.name}</div>
+        <div class="card-desc">${p.desc}</div>
+      </div>
+      <div class="card-footer">
+        ${priceHTML(p)}
+        <button class="btn-consult" onclick="event.stopPropagation(); openModal(${p.id})">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.124 1.526 5.866L0 24l6.302-1.505C8.05 23.45 9.997 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.876 0-3.63-.49-5.15-1.348l-.37-.214-3.742.895.934-3.632-.236-.381C2.49 15.728 2 13.93 2 12 2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+          Consultar
+        </button>
+      </div>
+    </div>`;
+  card.addEventListener('click', () => openModal(p.id));
+  return card;
+}
+
+function makeCardG(p) {
+  const card = document.createElement('div');
+  card.className = 'product-card-g';
+  card.innerHTML = `
+    <div class="card-img-wrap">
+      <img src="${p.img}" alt="${p.name}" loading="lazy">
+      ${p.sale ? '<span class="badge-off">15% OFF</span>' : ''}
+    </div>
+    <div class="card-body">
+      <div class="card-brand">${p.brand}</div>
+      <div class="card-name">${p.name}</div>
+      <div class="card-footer">
+        ${priceHTML(p)}
+        <button class="btn-consult" onclick="event.stopPropagation(); openModal(${p.id})">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="13" height="13"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.124 1.526 5.866L0 24l6.302-1.505C8.05 23.45 9.997 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.876 0-3.63-.49-5.15-1.348l-.37-.214-3.742.895.934-3.632-.236-.381C2.49 15.728 2 13.93 2 12 2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+          Consultar
+        </button>
+      </div>
+    </div>`;
+  card.addEventListener('click', () => openModal(p.id));
+  return card;
+}
+
+// ===== MODAL =====
+function openModal(id) {
+  currentProduct = products.find(p => p.id === id);
+  if (!currentProduct) return;
+  const p = currentProduct;
+  const disc = Math.round(p.price * (1 - DISCOUNT));
+
+  document.getElementById('modal-img').src = p.img;
+  document.getElementById('modal-brand').textContent = p.brand;
+  document.getElementById('modal-name').textContent = p.name;
+  document.getElementById('modal-desc').textContent = p.desc;
+
+  const priceEl = document.getElementById('modal-price');
+  const origEl = document.getElementById('modal-orig');
+  const badgeEl = document.getElementById('modal-badge');
+
+  if (p.sale) {
+    origEl.textContent = formatPrice(p.price);
+    priceEl.textContent = formatPrice(disc);
+    priceEl.className = 'modal-price-main sale';
+    badgeEl.textContent = '15% OFF';
+  } else {
+    origEl.textContent = '';
+    priceEl.textContent = formatPrice(p.price);
+    priceEl.className = 'modal-price-main';
+    badgeEl.textContent = '';
+  }
+
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function handleModalClick(e) {
+  if (e.target === document.getElementById('modal')) closeModal();
+}
+
+function openWhatsApp() {
+  if (!currentProduct) return;
+  const msg = encodeURIComponent(`Hola! Quiero consultar por: *${currentProduct.name}*`);
+  window.open(`https://wa.me/${WA_NUMBER}?text=${msg}`, '_blank');
+}
+
+// ===== FILTER TOGGLE =====
+function toggleFilter(header) {
+  const body = header.nextElementSibling;
+  const chevron = header.querySelector('.filter-chevron');
+  body.classList.toggle('collapsed');
+  chevron.classList.toggle('open');
+}
+
+// ===== INIT =====
+renderProducts();
+</script>
+</body>
+</html>
